@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<body>
+    <canvas width="600" height="600" id="canvas" style="width: 600px; height: 600px;"></canvas>
+</body>
+
+<script>
+    const canvas = document.getElementById("canvas");
+    const ctx = canvas.getContext("2d");
+    const w = canvas.width, h = canvas.height;
+
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width *= dpr, canvas.height *= dpr;
+    ctx.scale(dpr, dpr);
+
+    let radius = 60;
+    function draw(){
+
+        ctx.clearRect(0, 0, w, h);
+
+        for(let i = 0; i < 30; i++){
+            ctx.beginPath();
+            ctx.arc(w * 0.05 + ((w * 2 / 90) * i), 
+                    h / 2 + Math.sin(i + (angle * Math.PI * 2)) * 30, 
+                    radius, 
+                    0, 
+                    Math.PI * 2, 
+                    false);
+            ctx.fillStyle = "green"
+            ctx.fill()
+
+        }
+    }
+
+    let angle = 0;
+    function tick(){
+        angle += 0.01;
+        if (angle >= 1) angle = 0;
+        let sin = Math.sin(angle * Math.PI * 2);
+        radius = 18 + (sin * 0.2);
+        console.log(radius)
+
+
+        draw();
+        requestAnimationFrame(tick)
+    }
+    tick();
+
+</script>
