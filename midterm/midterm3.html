@@ -12,25 +12,82 @@
     canvas.width *= dpr, canvas.height *= dpr;
     ctx.scale(dpr, dpr);
 
+    
+
+    //Variables to declare outside function
     let radius = 60;
+    const grad = ctx.createLinearGradient(0,0,280,0);
+    grad.addColorStop(0, `rgb(113, 217, 226)`);
+    grad.addColorStop(1, `rgb(0, 25, 50)`);
+
+
+    //The function
     function draw(){
 
+    //prevents snake body loop from sticking
         ctx.clearRect(0, 0, w, h);
 
+    // paint background color
+        ctx.fillStyle = "darkgreen";
+        ctx.fillRect(0, 0, w, h);
+
+
+
+        
+        // Snake Body
         for(let i = 0; i < 30; i++){
             ctx.beginPath();
             ctx.arc(w * 0.05 + ((w * 2 / 90) * i), 
-                    h / 2 + Math.sin(i + (angle * Math.PI * 2)) * 30, 
+                    h / 2 + Math.sin(i + (angle * Math.PI * 2)) * 12, 
                     radius, 
                     0, 
                     Math.PI * 2, 
                     false);
-            ctx.fillStyle = "green"
+            ctx.fillStyle = grad
             ctx.fill()
 
         }
+        
+
+
+        //Snake Eyes
+        ctx.beginPath();
+        ctx.arc(417 + Math.sin(10 + (angle * Math.PI * -2)),
+                h / 2 + Math.sin(10 + (angle * Math.PI * 2)) * 12 - 6,
+                radius - 14,
+                0,
+                Math.PI * 2,
+                false);
+        ctx.fillStyle = `rgb(113, 217, 226)`
+        ctx.fill()
+        
+         ctx.beginPath();
+        ctx.arc(417 + Math.sin(10 + (angle * Math.PI * 2)),
+                h / 2 + Math.sin(10 + (angle * Math.PI * 2)) * 12 + 6,
+                radius - 14,
+                0,
+                Math.PI * 2,
+                false);
+        ctx.fillStyle = `rgb(113, 217, 226)`
+        ctx.fill()
+        
+
+
+
+        //Egg
+         ctx.beginPath();
+        ctx.arc(525 + Math.sin(10 + (angle * Math.PI * 2)),
+                h / 2 + Math.sin(10 + (angle * Math.PI * 2)),
+                35,
+                0,
+                Math.PI * 2,
+                false);
+        ctx.fillStyle = `rgb(240, 234, 214)`
+        ctx.fill()
+        
     }
 
+    
     let angle = 0;
     function tick(){
         angle += 0.01;
